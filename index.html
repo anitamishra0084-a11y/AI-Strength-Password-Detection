@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Password Strength Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🔒 AI Password Strength Checker</h1>
+
+    <p class="subtitle">
+        Check the strength of your password in real-time
+    </p>
+
+    <form method="POST">
+
+        <div class="password-box">
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="button"
+                    class="eye-btn"
+                    onclick="togglePassword()">
+                👁️
+            </button>
+
+        </div>
+
+        <button class="check-btn" type="submit">
+            Check Password
+        </button>
+
+    </form>
+
+    <h2>{{ result }}</h2>
+
+    <div class="strength-bar">
+        <div class="red"></div>
+        <div class="yellow"></div>
+        <div class="green"></div>
+    </div>
+
+    <p class="message">
+        Great! Your password is strong and secure.
+    </p>
+
+</div>
+
+<script>
+function togglePassword() {
+    var pwd = document.getElementById("password");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+    } else {
+        pwd.type = "password";
+    }
+}
+</script>
+
+</body>
+</html>
